@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14213d">
+<title>NoteScribe Pro — Free Notes Extractor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-icon">N</span><span>NoteScribe <b>Pro</b></span></a>
+  <span class="free-pill"><i></i> FREE · ON-DEVICE OCR</span>
+</header>
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">YOUR NOTES, DIGITIZED</div>
+    <h1>From paper to <em>possibility.</em></h1>
+    <p>Extract Arabic and English notes from photos. Review the result, then export to Word or PDF.</p>
+    <div class="privacy-note"><span>🔒</span> Your pictures are processed in your browser. They are not sent to an OCR server.</div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <div><span class="step">01</span><h2>Add your pages</h2><p>Select several photos at once, or add more batches.</p></div>
+      <span class="tag">JPG · PNG · WEBP · BMP</span>
+    </div>
+    <label class="dropzone" id="dropzone">
+      <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      <span class="upload-symbol">↑</span>
+      <strong>Choose photos or drop them here</strong>
+      <small>For best results, use sharp, bright, upright images.</small>
+      <span class="btn light">Choose images</span>
+    </label>
+    <div id="queue" class="queue" hidden>
+      <div class="queue-top"><b id="queueCount">0 images selected</b><button class="text-btn" id="clearQueue">Clear all</button></div>
+      <div id="queueList"></div>
+    </div>
+    <div class="controls">
+      <div class="language-box"><label for="language">Recognition languages</label><select id="language"><option value="ara+eng">Arabic + English</option><option value="ara">Arabic only</option><option value="eng">English only</option></select></div>
+      <button class="btn primary" id="startBtn" disabled>Extract notes <span>→</span></button>
+    </div>
+    <div id="progressArea" class="progress-area" hidden>
+      <div class="progress-top"><span id="progressLabel">Preparing OCR engine…</span><b id="progressPct">0%</b></div>
+      <div class="track"><span id="progressFill"></span></div>
+      <p id="progressDetail">The language data may need to download the first time. Keep this page open.</p>
+    </div>
+  </section>
+
+  <section class="panel output-panel" id="outputPanel" hidden>
+    <div class="panel-heading">
+      <div><span class="step">02</span><h2>Review your extracted notes</h2><p>Tap any text box to correct recognition mistakes before exporting.</p></div>
+      <span class="tag green" id="doneCount">0 pages ready</span>
+    </div>
+    <div id="results"></div>
+    <div class="export-heading"><span class="step">03</span><div><h2>Export your work</h2><p>Choose editable text or preserve the original page appearance.</p></div></div>
+    <div class="export-grid">
+      <article class="export-card"><div class="export-icon word">W</div><h3>Microsoft Word</h3><p>Download your corrected text as an editable DOCX document. Arabic and English paragraphs are included.</p><button class="btn secondary" id="wordBtn">Download Word (.docx)</button></article>
+      <article class="export-card"><div class="export-icon pdf">P</div><h3>PDF — Original pages</h3><p>Keep your original photos, drawings, handwriting, page margins and layout exactly as photographed.</p><button class="btn secondary" id="imagePdfBtn">Download original-page PDF</button></article>
+      <article class="export-card wide"><div class="export-icon text">T</div><div class="wide-copy"><h3>PDF — Editable text</h3><p>Open a clean print layout of the corrected text. In the print window, choose “Save as PDF”. Arabic layout follows the browser's text direction.</p></div><button class="btn secondary" id="textPdfBtn">Print / Save text as PDF</button></article>
+    </div>
+    <div class="caution"><b>Accuracy reminder:</b> OCR is not perfect. Handwriting, faint ink, shadows, skewed pages and complex tables can cause mistakes. Always proofread before relying on the extracted notes.</div>
+  </section>
+  <footer><span>NoteScribe Pro</span><span>Free browser-based OCR · No Google API key</span></footer>
+</main>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
